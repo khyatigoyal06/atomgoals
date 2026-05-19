@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AtomGoals | Goal Setting & Tracking Portal</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">a</div>
+        <div>
+          <strong>AtomGoals</strong>
+          <span>Human-centered performance operating system</span>
+        </div>
+      </div>
+      <div class="role-switcher" aria-label="Switch user journey">
+        <button class="role-button active" data-role="employee">Employee</button>
+        <button class="role-button" data-role="manager">Manager</button>
+        <button class="role-button" data-role="admin">Admin / HR</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <nav>
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="goals">Goals</button>
+          <button class="nav-item" data-view="checkins">Check-ins</button>
+          <button class="nav-item" data-view="approvals">Approvals</button>
+          <button class="nav-item" data-view="reports">Reports</button>
+          <button class="nav-item" data-view="admin">Admin</button>
+        </nav>
+        <section class="cycle-card">
+          <span class="label">Active Cycle</span>
+          <strong>FY26 Goal Cycle</strong>
+          <p id="cycleWindow">Phase 1 opens 1 May</p>
+        </section>
+        <section class="cycle-card">
+          <span class="label">Demo Promise</span>
+          <strong>3 roles. 1 story.</strong>
+          <p>Create goals, approve them, track progress, and prove governance in under 4 minutes.</p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="page-head">
+          <div>
+            <p class="eyebrow" id="roleEyebrow">Employee workspace</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="head-actions">
+            <button class="ghost-button" id="resetDemo">Reset demo</button>
+            <button class="primary-button" id="exportCsv">Export CSV</button>
+          </div>
+        </section>
+
+        <section class="metrics" id="metrics"></section>
+        <section class="view" id="view"></section>
+      </section>
+    </main>
+
+    <dialog id="goalDialog">
+      <form method="dialog" class="modal-form" id="goalForm">
+        <header>
+          <h2 id="goalFormTitle">Create Goal</h2>
+          <button type="button" class="icon-button" id="closeGoalDialog" aria-label="Close">x</button>
+        </header>
+        <input type="hidden" name="goalId" id="goalId">
+        <label>
+          Thrust Area
+          <select name="thrustArea" id="thrustArea" required>
+            <option>Revenue Growth</option>
+            <option>Operations Excellence</option>
+            <option>Customer Experience</option>
+            <option>People & Culture</option>
+            <option>Innovation</option>
+          </select>
+        </label>
+        <label>
+          Goal Title
+          <input name="title" id="title" maxlength="90" required>
+        </label>
+        <label>
+          Description
+          <textarea name="description" id="description" rows="3" required></textarea>
+        </label>
+        <div class="form-grid">
+          <label>
+            UoM
+            <select name="uom" id="uom" required>
+              <option value="min">Min - higher is better</option>
+              <option value="max">Max - lower is better</option>
+              <option value="timeline">Timeline</option>
+              <option value="zero">Zero</option>
+            </select>
+          </label>
+          <label>
+            Target
+            <input name="target" id="target" required>
+          </label>
+          <label>
+            Weightage
+            <input name="weightage" id="weightage" type="number" min="10" max="100" required>
+          </label>
+          <label>
+            Owner
+            <select name="ownerId" id="ownerId" required></select>
+          </label>
+        </div>
+        <p class="form-error" id="goalError" role="alert"></p>
+        <footer>
+          <button type="submit" class="ghost-button" id="saveDraft">Save Draft</button>
+          <button class="primary-button" value="submit">Submit</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="checkinDialog">
+      <form method="dialog" class="modal-form" id="checkinForm">
+        <header>
+          <h2>Quarterly Update</h2>
+          <button type="button" class="icon-button" id="closeCheckinDialog" aria-label="Close">x</button>
+        </header>
+        <input type="hidden" id="checkinGoalId">
+        <label>
+          Quarter
+          <select id="quarter">
+            <option>Q1</option>
+            <option>Q2</option>
+            <option>Q3</option>
+            <option>Q4 / Annual</option>
+          </select>
+        </label>
+        <label>
+          Actual Achievement
+          <input id="actual" required>
+        </label>
+        <label>
+          Status
+          <select id="status">
+            <option>Not Started</option>
+            <option>On Track</option>
+            <option>Completed</option>
+          </select>
+        </label>
+        <label>
+          Check-in Comment
+          <textarea id="comment" rows="3" required></textarea>
+        </label>
+        <footer>
+          <button class="primary-button" value="submit">Save Update</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
