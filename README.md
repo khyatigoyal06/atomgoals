@@ -7,7 +7,7 @@ In-house Goal Setting & Tracking Portal for AtomQuest Hackathon 1.0.
 Add deployed URL here:
 
 ```text
-https://your-deployed-url.example
+https://atomgoals-atomberg.netlify.app
 ```
 
 ## Source Code
@@ -15,7 +15,7 @@ https://your-deployed-url.example
 Add repository URL here:
 
 ```text
-https://github.com/your-username/atomgoals
+https://github.com/khyatigoyal06/atomgoals
 ```
 
 ## How To Run Locally
